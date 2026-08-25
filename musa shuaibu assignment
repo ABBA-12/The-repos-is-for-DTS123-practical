@@ -1,0 +1,248 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": 7,
+   "id": "327e2285-8a88-4e43-9af4-3e56a4d0f7a3",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import numpy as np"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 8,
+   "id": "3120cdb8-f30f-448f-a11e-56c9dd9d526a",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Original Scores: [45 67 89 32 76 90 54 38 81 72]\n",
+      "\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 1. Create the array of scores\n",
+    "scores = np.array([45, 67, 89, 32, 76, 90, 54, 38, 81, 72])\n",
+    "print(f\"Original Scores: {scores}\\n\")\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 9,
+   "id": "860fafe0-b98d-4fa0-87e0-8d9353471122",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Boolean values for scores > 60: [False  True  True False  True  True False False  True  True]\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 2. Display Boolean values for scores greater than 60\n",
+    "bool_gt_60 = scores > 60\n",
+    "print(f\"Boolean values for scores > 60: {bool_gt_60}\")\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 10,
+   "id": "a4235656-206d-4123-9b62-9ea54bef7a47",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Scores > 60: [67 89 76 90 81 72]\n",
+      "Scores < 50: [45 32 38]\n",
+      "\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 3. Use Boolean indexing to display scores > 60 and scores < 50\n",
+    "scores_gt_60 = scores[scores > 60]\n",
+    "scores_lt_50 = scores[scores < 50]\n",
+    "print(f\"Scores > 60: {scores_gt_60}\")\n",
+    "print(f\"Scores < 50: {scores_lt_50}\\n\")\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 13,
+   "id": "1a6b4010-d756-4ae5-af08-9e8821f5976c",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Scores between 50 and 80: [67 76 54 72]\n",
+      "Scores > 70 or < 40: [89 32 76 90 38 81 72]\n",
+      "Scores not > 60: [45 32 54 38]\n",
+      "\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 4. Multiple conditions filtering\n",
+    "between_50_80 = scores[(scores >= 50) & (scores <= 80)]\n",
+    "gt_70_or_lt_40 = scores[(scores > 70) | (scores < 40)]\n",
+    "not_gt_60 = scores[~(scores > 60)]\n",
+    "print(f\"Scores between 50 and 80: {between_50_80}\")\n",
+    "print(f\"Scores > 70 or < 40: {gt_70_or_lt_40}\")\n",
+    "print(f\"Scores not > 60: {not_gt_60}\\n\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 14,
+   "id": "a85f44f5-f56f-46c1-9cee-89d2076310b7",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Pass/Fail Classification: ['Fail' 'Pass' 'Pass' 'Fail' 'Pass' 'Pass' 'Pass' 'Fail' 'Pass' 'Pass']\n",
+      "Excellent Classification: ['Not Excellent' 'Not Excellent' 'Excellent' 'Not Excellent'\n",
+      " 'Not Excellent' 'Excellent' 'Not Excellent' 'Not Excellent' 'Excellent'\n",
+      " 'Not Excellent']\n",
+      "Grade Classifications: ['F' 'B' 'A' 'F' 'A' 'A' 'C' 'F' 'A' 'A']\n",
+      "\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 5. np.where() classifications & Grading\n",
+    "pass_fail = np.where(scores >= 50, \"Pass\", \"Fail\")\n",
+    "excellent = np.where(scores >= 80, \"Excellent\", \"Not Excellent\")\n",
+    "\n",
+    "print(f\"Pass/Fail Classification: {pass_fail}\")\n",
+    "print(f\"Excellent Classification: {excellent}\")\n",
+    "\n",
+    "# Grading system using np.where()\n",
+    "grades = np.where(\n",
+    "    scores >= 70, \"A\",\n",
+    "    np.where(\n",
+    "        scores >= 60, \"B\",\n",
+    "        np.where(scores >= 50, \"C\", \"F\")\n",
+    "    )\n",
+    ")\n",
+    "print(f\"Grade Classifications: {grades}\\n\")\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 15,
+   "id": "4cbfc474-4f34-4a5d-8539-db72d538edb0",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Total students who passed: 7\n",
+      "Total students who failed: 3\n",
+      "Highest score: 90\n",
+      "Lowest score: 32\n",
+      "Average score: 64.40\n",
+      "\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 6. Statistics without loops\n",
+    "total_passed = np.sum(scores >= 50)\n",
+    "total_failed = np.sum(scores < 50)\n",
+    "highest_score = np.max(scores)\n",
+    "lowest_score = np.min(scores)\n",
+    "average_score = np.mean(scores)\n",
+    "\n",
+    "print(f\"Total students who passed: {total_passed}\")\n",
+    "print(f\"Total students who failed: {total_failed}\")\n",
+    "print(f\"Highest score: {highest_score}\")\n",
+    "print(f\"Lowest score: {lowest_score}\")\n",
+    "print(f\"Average score: {average_score:.2f}\\n\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 16,
+   "id": "08de7d15-0b6b-4f6a-9982-e6efe4098385",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Scores with Missing Values: [45. 67. nan 32. 76. 90. 54. nan 81. 72.]\n",
+      "Missing values mask (True means NaN): [False False  True False False False False  True False False]\n",
+      "Average (ignoring NaN): 64.62\n",
+      "Highest value (ignoring NaN): 90.0\n",
+      "Lowest value (ignoring NaN): 32.0\n",
+      "Scores after replacing NaN with average: [45.    67.    64.625 32.    76.    90.    54.    64.625 81.    72.   ]\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 7. Array with missing values using np.nan\n",
+    "scores_with_nan = np.array([45, 67, np.nan, 32, 76, 90, 54, np.nan, 81, 72])\n",
+    "print(f\"Scores with Missing Values: {scores_with_nan}\")\n",
+    "\n",
+    "# Identify missing values\n",
+    "missing_mask = np.isnan(scores_with_nan)\n",
+    "print(f\"Missing values mask (True means NaN): {missing_mask}\")\n",
+    "\n",
+    "# Calculate statistics ignoring missing values\n",
+    "mean_ign_nan = np.nanmean(scores_with_nan)\n",
+    "max_ign_nan = np.nanmax(scores_with_nan)\n",
+    "min_ign_nan = np.nanmin(scores_with_nan)\n",
+    "\n",
+    "print(f\"Average (ignoring NaN): {mean_ign_nan:.2f}\")\n",
+    "print(f\"Highest value (ignoring NaN): {max_ign_nan}\")\n",
+    "print(f\"Lowest value (ignoring NaN): {min_ign_nan}\")\n",
+    "\n",
+    "# Replace missing values with the average of available values\n",
+    "filled_scores = np.where(missing_mask, mean_ign_nan, scores_with_nan)\n",
+    "print(f\"Scores after replacing NaN with average: {filled_scores}\")"
+   ]
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.13.9"
+  },
+  "widgets": {
+   "application/vnd.jupyter.widget-state+json": {
+    "state": {},
+    "version_major": 2,
+    "version_minor": 0
+   }
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
